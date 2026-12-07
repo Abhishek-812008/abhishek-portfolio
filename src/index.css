@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-ink text-snow font-body antialiased; }
+h1, h2, h3 { @apply font-display; }
+
+:focus-visible { outline: 2px solid #5B9DFF; outline-offset: 3px; }
+
+.section { @apply mx-auto max-w-6xl px-6 py-24; }
+.btn { @apply inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition; }
+.btn-primary { @apply bg-volt text-ink hover:bg-white; }
+.btn-ghost { @apply border border-line text-snow hover:border-volt hover:text-volt; }
+
+.glass { background: rgba(21, 27, 36, 0.7); backdrop-filter: blur(12px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 28s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+.name-gradient {
+  background: linear-gradient(90deg, #e8eef5, #5b9dff, #ffb84d, #e8eef5);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine {
+  to { background-position: 300% 0; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.tool-float { animation: floaty 3.5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .name-gradient, .tool-float { animation: none; }
+}

@@ -1,0 +1,26 @@
+# Builds the site on every push and deploys main to AWS S3.
+# Set these in GitLab > Settings > CI/CD > Variables:
+#   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION,
+#   S3_BUCKET, CLOUDFRONT_ID
+stages: [build, deploy]
+
+build:
+  stage: build
+  image: node:20-alpine
+  script:
+    - npm ci
+    - npm run build
+  artifacts:
+    paths: [dist]
+    expire_in: 1 day
+
+deploy:
+  stage: deploy
+  image:
+    name: amazon/aws-cli
+    entrypoint: [""]
+  script:
+    - aws s3 sync dist s3://$S3_BUCKET --delete
+    - aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_ID --paths "/*"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
